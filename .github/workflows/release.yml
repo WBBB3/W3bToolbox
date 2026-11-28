@@ -1,4 +1,4 @@
-﻿name: release
+name: release
 
 on:
   push:
@@ -34,8 +34,7 @@ jobs:
         id: pack
         shell: pwsh
         run: |
-          $short = "${{ steps.ver.outputs.short }}"
-          $zip = "W3bToolbox-$short.zip"
+          $zip = "W3bToolbox.zip"
           Compress-Archive -Path "dist/W3bToolbox/*" -DestinationPath $zip -Force
           "zip=$zip" >> $env:GITHUB_OUTPUT
           Write-Host "packed: $zip"
@@ -49,6 +48,5 @@ jobs:
           body: |
             W3bToolbox v${{ steps.ver.outputs.short }}
 
-            Repo link for Dalamud:
+            Dalamud repo link:
             https://raw.githubusercontent.com/${{ github.repository }}/main/repo.json
-
