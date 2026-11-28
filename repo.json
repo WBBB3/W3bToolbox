@@ -2,7 +2,7 @@
     "Author":  "W3B",
     "Name":  "歪比巴卜工具箱",
     "InternalName":  "W3bToolbox",
-    "AssemblyVersion":  "2.2.2.0",
+    "AssemblyVersion":  "2.2.3.0",
     "TestingAssemblyVersion":  null,
     "Description":  "歪比巴卜工具箱：手机与平板两种布局的自定义界面，内置浏览器、鼠标/目标/坐标传送、悬浮图标快捷方式、自定义宏与图标。仅客户端行为，使用前请自行评估风险。",
     "ApplicableVersion":  "any",
@@ -14,8 +14,8 @@
     "IsTestingExclusive":  false,
     "DalamudApiLevel":  15,
     "TestingDalamudApiLevel":  null,
-    "DownloadLinkInstall":  "https://github.com/WBBB3/W3bToolbox/releases/download/v2.2.2/W3bToolbox.zip",
-    "DownloadLinkUpdate":  "https://github.com/WBBB3/W3bToolbox/releases/download/v2.2.2/W3bToolbox.zip",
+    "DownloadLinkInstall":  "https://github.com/WBBB3/W3bToolbox/releases/download/v2.2.3/W3bToolbox.zip",
+    "DownloadLinkUpdate":  "https://github.com/WBBB3/W3bToolbox/releases/download/v2.2.3/W3bToolbox.zip",
     "DownloadLinkTesting":  null,
     "LoadRequiredState":  0,
     "LoadSync":  false,
@@ -25,6 +25,6 @@
     "ImageUrls":  [
 
                   ],
-    "LastUpdate":  1795906703,
-    "Changelog":  "2.2.2：3D 渲染分辨率必须使用 FSR 模式（DLSS 不生效），已改正说明文字。"
+    "LastUpdate":  1795906778,
+    "Changelog":  "2.2.3：聊天改名不再重写含物品/链接的消息，物品图标恢复可悬停可点击。"
 }
