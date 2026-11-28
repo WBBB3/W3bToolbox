@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal
 
-set REPOURL=https://github.com/onlyhy1/W3bToolbox-repo.git
+set REPOURL=https://github.com/WBBB3/W3bToolbox-repo.git
 
 echo ==========================================
 echo  W3bToolbox 一键初始化仓库
@@ -60,6 +60,6 @@ if errorlevel 1 (
 echo.
 echo ==========================================
 echo  完成！玩家添加的仓库地址：
-echo  https://raw.githubusercontent.com/onlyhy1/W3bToolbox-repo/main/repo.json
+echo  https://raw.githubusercontent.com/WBBB3/W3bToolbox-repo/main/repo.json
 echo ==========================================
 pause

@@ -1,5 +1,5 @@
 param(
-    [string]$Owner = 'onlyhy1',
+    [string]$Owner = 'WBBB3',
     [string]$Repo = 'W3bToolbox-repo',
     [string]$Branch = 'main',
     [string]$CommitMessage = 'release: v2.1.0',

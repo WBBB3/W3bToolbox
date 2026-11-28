@@ -1,4 +1,4 @@
-﻿<#
+<#
 发布脚本：一条命令完成「打包 → 生成 repo.json → 提交 → 打 tag → 推送」
 
 用法（在仓库根目录执行）：
@@ -89,7 +89,7 @@ Step '生成 repo.json' {
         $repo = $Matches.repo
     }
     else {
-        $owner = 'onlyhy1'
+        $owner = 'WBBB3'
         $repo = 'W3bToolbox-repo'
     }
 

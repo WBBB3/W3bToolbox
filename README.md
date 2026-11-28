@@ -1,4 +1,4 @@
-﻿# W3bToolbox（歪比巴卜工具箱）
+# W3bToolbox（歪比巴卜工具箱）
 
 FFXIV Dalamud 插件。手机 / 平板双布局界面、内置浏览器、传送、悬浮快捷方式、自定义宏。
 
@@ -9,7 +9,7 @@ FFXIV Dalamud 插件。手机 / 平板双布局界面、内置浏览器、传送
 3. 粘贴下面的地址并保存：
 
 ```
-https://raw.githubusercontent.com/onlyhy1/W3bToolbox-repo/main/repo.json
+https://raw.githubusercontent.com/WBBB3/W3bToolbox-repo/main/repo.json
 ```
 
 4. 回到插件列表 → 上方选「全部插件」→ 搜索「歪比巴卜」→ 安装
