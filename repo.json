@@ -2,7 +2,7 @@
     "Author":  "W3B",
     "Name":  "歪比巴卜工具箱",
     "InternalName":  "W3bToolbox",
-    "AssemblyVersion":  "2.1.2.0",
+    "AssemblyVersion":  "2.2.0.0",
     "TestingAssemblyVersion":  null,
     "Description":  "歪比巴卜工具箱：手机与平板两种布局的自定义界面，内置浏览器、鼠标/目标/坐标传送、悬浮图标快捷方式、自定义宏与图标。仅客户端行为，使用前请自行评估风险。",
     "ApplicableVersion":  "any",
@@ -14,8 +14,8 @@
     "IsTestingExclusive":  false,
     "DalamudApiLevel":  15,
     "TestingDalamudApiLevel":  null,
-    "DownloadLinkInstall":  "https://github.com/WBBB3/W3bToolbox/releases/download/v2.1.2/W3bToolbox.zip",
-    "DownloadLinkUpdate":  "https://github.com/WBBB3/W3bToolbox/releases/download/v2.1.2/W3bToolbox.zip",
+    "DownloadLinkInstall":  "https://github.com/WBBB3/W3bToolbox/releases/download/v2.2.0/W3bToolbox.zip",
+    "DownloadLinkUpdate":  "https://github.com/WBBB3/W3bToolbox/releases/download/v2.2.0/W3bToolbox.zip",
     "DownloadLinkTesting":  null,
     "LoadRequiredState":  0,
     "LoadSync":  false,
@@ -25,6 +25,6 @@
     "ImageUrls":  [
 
                   ],
-    "LastUpdate":  1795859668,
-    "Changelog":  "2.1.2：渲染页新增 3D 渲染分辨率；修正渲染/实验图标与名称；移除标题栏链接和手机桌面最近链接。"
+    "LastUpdate":  1795906528,
+    "Changelog":  "2.2.0：称号开关/括号样式、整串渐变动画、外发光与 16 方向描边、缩放 0.1-4.0、字体切换、部队简称自绘、队友与 NPC 名字自绘（职能配色）、43 职业霓虹图标、手机图标动画、聊天名字替换；字体改 GB2312 全量压缩。"
 }
