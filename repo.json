@@ -1,0 +1,30 @@
+﻿{
+    "Author":  "W3B",
+    "Name":  "歪比巴卜工具箱",
+    "InternalName":  "W3bToolbox",
+    "AssemblyVersion":  "2.1.0.0",
+    "TestingAssemblyVersion":  null,
+    "Description":  "歪比巴卜工具箱：手机与平板两种布局的自定义界面，内置浏览器、鼠标/目标/坐标传送、悬浮图标快捷方式、自定义宏与图标。仅客户端行为，使用前请自行评估风险。",
+    "ApplicableVersion":  "any",
+    "RepoUrl":  "https://github.com/onlyhy1/W3bToolbox-repo",
+    "Tags":  [
+                 "utility"
+             ],
+    "IsHide":  false,
+    "IsTestingExclusive":  false,
+    "DalamudApiLevel":  15,
+    "TestingDalamudApiLevel":  null,
+    "DownloadLinkInstall":  "https://github.com/onlyhy1/W3bToolbox-repo/releases/download/v2.1.0/W3bToolbox-2.1.0.zip",
+    "DownloadLinkUpdate":  "https://github.com/onlyhy1/W3bToolbox-repo/releases/download/v2.1.0/W3bToolbox-2.1.0.zip",
+    "DownloadLinkTesting":  null,
+    "LoadRequiredState":  0,
+    "LoadSync":  false,
+    "CanUnloadAsync":  false,
+    "LoadPriority":  0,
+    "IconUrl":  "https://github.com/onlyhy1/W3bToolbox-repo/raw/main/icon.png",
+    "ImageUrls":  [
+
+                  ],
+    "LastUpdate":  1795857498,
+    "Changelog":  "初始版本"
+}

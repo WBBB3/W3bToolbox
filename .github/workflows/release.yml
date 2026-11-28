@@ -1,0 +1,100 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 读取版本号
+        id: ver
+        shell: pwsh
+        run: |
+          $json = Get-Content "dist/W3bToolbox/W3bToolbox.json" -Raw | ConvertFrom-Json
+          $ver = $json.AssemblyVersion
+          "version=$ver" >> $env:GITHUB_OUTPUT
+          "tag=v$ver" >> $env:GITHUB_OUTPUT
+          Write-Host "版本：$ver"
+
+      - name: 打包插件
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.ver.outputs.version }}"
+          $zip = "W3bToolbox-$ver.zip"
+          Compress-Archive -Path "dist/W3bToolbox" -DestinationPath $zip -Force
+          "zip=$zip" >> $env:GITHUB_OUTPUT
+          Write-Host "已打包 $zip"
+
+      - name: 生成 repo.json
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.ver.outputs.version }}"
+          $repo = "${{ github.repository }}"
+          $tag = "${{ steps.ver.outputs.tag }}"
+          $base = "https://github.com/$repo"
+
+          $obj = Get-Content "dist/W3bToolbox/W3bToolbox.json" -Raw | ConvertFrom-Json
+          $entry = [ordered]@{
+            Author                 = $obj.Author
+            Name                   = $obj.Name
+            InternalName           = $obj.InternalName
+            AssemblyVersion        = $ver
+            TestingAssemblyVersion = $null
+            Description            = $obj.Description
+            ApplicableVersion      = "any"
+            RepoUrl                = $base
+            Tags                   = @("utility")
+            IsHide                 = $false
+            IsTestingExclusive     = $false
+            DalamudApiLevel        = $obj.DalamudApiLevel
+            TestingDalamudApiLevel = $null
+            DownloadLinkInstall    = "$base/releases/download/$tag/W3bToolbox-$ver.zip"
+            DownloadLinkUpdate     = "$base/releases/download/$tag/W3bToolbox-$ver.zip"
+            DownloadLinkTesting    = $null
+            LoadRequiredState      = 0
+            LoadSync               = $false
+            CanUnloadAsync         = $false
+            LoadPriority           = 0
+            IconUrl                = "$base/raw/main/icon.png"
+            ImageUrls              = @()
+            LastUpdate             = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+            Changelog              = "更新到 v$ver"
+          }
+
+          $list = @($entry)
+          $list | ConvertTo-Json -Depth 8 | Set-Content "repo.json" -Encoding UTF8
+          Write-Host (Get-Content "repo.json" -Raw)
+
+      - name: 发布 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: W3bToolbox v${{ steps.ver.outputs.version }}
+          files: W3bToolbox-${{ steps.ver.outputs.version }}.zip
+          body: |
+            歪比巴卜工具箱 v${{ steps.ver.outputs.version }}
+
+            仓库地址（粘到 Dalamud 第三方插件仓库）：
+            https://raw.githubusercontent.com/${{ github.repository }}/main/repo.json
+
+      - name: 回写 repo.json
+        shell: pwsh
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add repo.json
+          git commit -m "chore: repo.json -> v${{ steps.ver.outputs.version }}" || exit 0
+          git push
