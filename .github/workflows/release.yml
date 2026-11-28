@@ -1,4 +1,4 @@
-name: release
+﻿name: release
 
 on:
   push:
@@ -36,7 +36,7 @@ jobs:
         run: |
           $short = "${{ steps.ver.outputs.short }}"
           $zip = "W3bToolbox-$short.zip"
-          Compress-Archive -Path "dist/W3bToolbox" -DestinationPath $zip -Force
+          Compress-Archive -Path "dist/W3bToolbox/*" -DestinationPath $zip -Force
           "zip=$zip" >> $env:GITHUB_OUTPUT
           Write-Host "packed: $zip"
 
@@ -51,3 +51,4 @@ jobs:
 
             Repo link for Dalamud:
             https://raw.githubusercontent.com/${{ github.repository }}/main/repo.json
+

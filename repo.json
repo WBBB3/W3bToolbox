@@ -1,4 +1,4 @@
-﻿{
+{
     "Author":  "W3B",
     "Name":  "歪比巴卜工具箱",
     "InternalName":  "W3bToolbox",
@@ -21,10 +21,10 @@
     "LoadSync":  false,
     "CanUnloadAsync":  false,
     "LoadPriority":  0,
-    "IconUrl":  "https://github.com/onlyhy1/W3bToolbox-repo/raw/main/icon.png",
+    "IconUrl":  "https://raw.githubusercontent.com/onlyhy1/W3bToolbox-repo/main/icon.png",
     "ImageUrls":  [
 
                   ],
-    "LastUpdate":  1795857498,
+    "LastUpdate":  1795858660,
     "Changelog":  "初始版本"
 }
