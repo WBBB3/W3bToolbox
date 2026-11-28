@@ -46,8 +46,12 @@ foreach ($f in $files) {
     $rel = $f.FullName.Substring($Root.Length).TrimStart('\').Replace('\', '/')
     $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName))
     $body = @{ content = $b64; encoding = 'base64' } | ConvertTo-Json -Compress
-    $sha = ($body | & $gh api --method POST "/repos/$full/git/blobs" --input - --jq .sha 2>$null | Out-String).Trim()
-    if (-not $sha -or $sha.Length -lt 6) { throw "blob failed: $rel" }
+    $sha = ""
+    for ($try = 0; $try -lt 3 -and -not $sha; $try++) {
+        $resp = ($body | & $gh api --method POST "/repos/$full/git/blobs" --input - 2>$null | Out-String)
+        try { $sha = ($resp | ConvertFrom-Json).sha } catch { Start-Sleep -Seconds 1 }
+    }
+    if (-not $sha) { throw "blob failed: $rel" }
     $tree += @{ path = $rel; mode = '100644'; type = 'blob'; sha = $sha }
     Write-Host ("      {0} ({1} KB)" -f $rel, [math]::Round($f.Length / 1KB, 1))
 }
