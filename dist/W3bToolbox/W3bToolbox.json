@@ -4,7 +4,7 @@
     "Punchline":  "手机构造界面 / 网页浏览 / 传送 / 悬浮快捷方式",
     "Description":  "歪比巴卜工具箱：手机与平板两种布局的自定义界面，内置浏览器、鼠标/目标/坐标传送、悬浮图标快捷方式、自定义宏与图标。仅客户端行为，使用前请自行评估风险。",
     "InternalName":  "W3bToolbox",
-    "AssemblyVersion":  "2.1.1.0",
+    "AssemblyVersion":  "2.1.2.0",
     "RepoUrl":  "",
     "ApplicableVersion":  "any",
     "Tags":  [
@@ -20,6 +20,6 @@
     "PunchlineIcon":  "",
     "IsTestingExclusive":  false,
     "DalamudApiLevel":  15,
-    "Version":  "2.1.1.0",
+    "Version":  "2.1.2.0",
     "IconUrl":  ""
 }
