@@ -1,12 +1,29 @@
 # W3bToolbox（歪比巴卜工具箱）
 
-FFXIV Dalamud 插件。手机 / 平板双布局界面、内置浏览器、传送、悬浮快捷方式、自定义宏。
+FFXIV Dalamud（卫月）插件，作者 **W3B**。
 
-## 安装（作为仓库添加）
+手机 / 平板风格的可视化面板，把常用功能收进一个界面里：内置浏览器、传送、自定义宏、本地改名、寻路版本切换、全自动修理。
 
-1. 游戏内打开 `/xlsettings`
+## 功能
+
+| 模块 | 说明 |
+|---|---|
+| 界面 | 手机 / 桌面两套布局，底部图标导航、卡片式开关、可滚动页面 |
+| 网页浏览 | 内置 WebView2 浏览器，可在游戏里开网页、保存常用站点；聊天里的链接可一键在内置浏览器打开 |
+| 传送 | 传送到鼠标位置 / 当前目标 / 指定坐标，可拦截默认传送行为 |
+| 小工具与宏 | 桌面悬浮图标、自定义宏、快捷动作、状态自检 |
+| 本地改名 | 自绘头顶名牌：渐变、描边、发光、动画、字体、职业图标；队伍里的真人玩家按职能配色重绘，称号在名字上方、部队简称在名字右侧；亲信战友 / 剧情 NPC 保留游戏原生铭牌 |
+| 渲染 | 后台停止渲染、FSR 缩放等显存优化 |
+| 寻路版本切换 | vnavmesh 国际服版 / 中国服版一键切换，两版配置与网格缓存分开保存；检测到 Daily Routines 的寻路模块启用时会自动切中国服版 |
+| 全自动修理 | 换区域后耐久低于阈值：自己发包打开修理工窗口 → 点「全部修理」→ 自动确认 → 修完关窗；附近没有修理工时回退用暗物质自己修理 |
+
+> 聊天栏的名字替换**不包含**在本插件内（会破坏聊天里的道具 / 成就链接），需要的话请用 LocalName 之类的插件。
+
+## 安装（添加第三方仓库）
+
+1. 游戏内 `/xlsettings`
 2. 切到 **实验性** → **第三方插件仓库**
-3. 粘贴下面的地址并保存：
+3. 粘贴下面地址并保存：
 
 ```
 https://raw.githubusercontent.com/WBBB3/W3bToolbox/main/repo.json
@@ -16,15 +33,15 @@ https://raw.githubusercontent.com/WBBB3/W3bToolbox/main/repo.json
 
 ## 手动安装
 
-在 [Releases](https://github.com/WBBB3/W3bToolbox/releases) 里下载 `W3bToolbox.zip`，解压到：
+在 [Releases](https://github.com/WBBB3/W3bToolbox/releases) 下载 `W3bToolbox.zip`，解压到：
 
 ```
-%APPDATA%\XIVLauncher\devPlugins\W3bToolbox\
+%APPDATA%\XIVLauncherCN\devPlugins\W3bToolbox\
 ```
 
-游戏内 `/xldev` → 启用。
+（国际服把 `XIVLauncherCN` 换成 `XIVLauncher`）然后 `/xldev` → 启用。
 
-> 从网上传输过来的 zip 记得先右键 → 属性 → 勾选「解除锁定」再解压，否则 Windows 会拦住 DLL。
+> 从网上下来的 zip 先右键 → 属性 → 勾「解除锁定」再解压，否则 Windows 会拦住 DLL。
 
 ## 常用命令
 
@@ -35,9 +52,19 @@ https://raw.githubusercontent.com/WBBB3/W3bToolbox/main/repo.json
 | `/wbb ttp` | 传送到当前目标 |
 | `/wbb tpx x y z` | 传送到指定坐标 |
 | `/wbb icon` | 显示 / 隐藏悬浮图标 |
+| `/wbb nav`、`/vnav` | 切换 vnavmesh 国际服版 / 中国服版 |
+| `/vnav cn`、`/vnav global` | 直接切到指定版本 |
 | `/wbb reload` | 完全重载插件 |
+| `/wbb npdump` | 导出名牌结构（排查用） |
 
-## 版本更新
+完整列表见插件内「文本指令」页。
 
-仓库里的 `repo.json` 每次打 tag（`v*`）时由 GitHub Actions 重新生成，
-玩家端在插件列表点「更新」即可。
+## 更新日志
+
+见 [CHANGELOG.md](CHANGELOG.md)；每个 Release 的正文也写了当次改动。
+
+## 注意
+
+- 仅客户端行为，不修改游戏文件
+- 部分功能涉及游戏内行为，请自行评估风险
+- 仓库内**不含** vnavmesh 等第三方插件的二进制
