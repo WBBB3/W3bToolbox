@@ -4,3 +4,6 @@
 dist/**       binary
 *.dll         binary
 *.zip         binary
+
+# 兜底：除文档外的一切都不计入语言统计
+*    linguist-vendored
