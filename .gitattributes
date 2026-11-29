@@ -1,0 +1,6 @@
+﻿# 这是「发布仓库」：只放构建产物 + 清单，源码不在这里。
+# 让 GitHub 语言统计忽略工作流（YAML）与二进制产物，避免显示成 Python/PS 之类误导。
+.github/**    linguist-vendored
+dist/**       binary
+*.dll         binary
+*.zip         binary
