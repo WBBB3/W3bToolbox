@@ -28,7 +28,7 @@
         "LoadPriority": 0,
         "IconUrl": "https://raw.githubusercontent.com/WBBB3/W3bToolbox/main/icon.png",
         "ImageUrls": [],
-        "LastUpdate": 1796066187,
-        "Changelog": "2.3.5.7\n\n新增\n- 后台停渲染：渲染页独立开关。窗口切到后台超过 0.5 秒后停止渲染（GPU 占用接近 0），切回游戏立刻恢复；与帧数限制互不影响。"
+        "LastUpdate": 1796066434,
+        "Changelog": "2.3.5.7\n\n新增\n- 后台停渲染：渲染页独立开关。窗口切到后台超过 0.5 秒后停止渲染（GPU 占用接近 0），切回游戏立刻恢复；与帧数限制互不影响。\n\n修复\n- 首页「N 项启用」不再只统计模块，开启「禁止 3D 渲染 / 降低分辨率 / 帧数限制 / 后台停渲染 / 本地改名」后也会正确计数。"
     }
 ]
