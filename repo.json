@@ -28,7 +28,7 @@
         "LoadPriority": 0,
         "IconUrl": "https://raw.githubusercontent.com/WBBB3/W3bToolbox/main/icon.png",
         "ImageUrls": [],
-        "LastUpdate": 1796058640,
-        "Changelog": "2.3.5.4\n\n调整\n- 左下角状态栏位置内移、可点区域放大，贴边时更容易操作。\n- 界面细节修复。"
+        "LastUpdate": 1796058817,
+        "Changelog": ""
     }
 ]
