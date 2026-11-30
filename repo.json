@@ -28,7 +28,7 @@
         "LoadPriority": 0,
         "IconUrl": "https://raw.githubusercontent.com/WBBB3/W3bToolbox/main/icon.png",
         "ImageUrls": [],
-        "LastUpdate": 1796058510,
-        "Changelog": "2.3.5.3\n\n修复\n- 左下角「已就绪」连点解锁入口失效：恢复为连点 5 次（间隔 <900ms）弹出输入框，悬停显示进度。\n- 左下角状态文字往里挪 14px，点击区域放大到 140×30，贴边时不再难点。"
+        "LastUpdate": 1796058606,
+        "Changelog": "2.3.5.3\n\n调整\n- 左下角状态栏位置内移、可点区域放大，贴边时更容易操作。\n- 界面细节修复。"
     }
 ]
