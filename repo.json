@@ -28,7 +28,7 @@
         "LoadPriority": 0,
         "IconUrl": "https://raw.githubusercontent.com/WBBB3/W3bToolbox/main/icon.png",
         "ImageUrls": [],
-        "LastUpdate": 1796056928,
-        "Changelog": "2.3.5\n\n修复\n- 关掉「本地改名」后自己 ID 消失：2.3.4 把 NamePlateInfo / NamePlateObject 的名字槽位永久写成了空格，关掉功能后无法恢复；现在自己那一组只做每帧临时覆盖（SetField），不再改结构体，关闭状态下检测到槽位被写空会用真实角色名自动写回。\n- 关闭改名 / 卸载插件时，把自己与队友历史上被写空的槽位还原一次。"
+        "LastUpdate": 1796057616,
+        "Changelog": "2.3.5\n\n修复\n- 关掉「本地改名」后自己 ID 消失：2.3.4 把 NamePlateInfo / NamePlateObject 的名字槽位永久写成了空格，关掉功能后无法恢复；现在自己那一组只做每帧临时覆盖（SetField），不再改结构体，关闭状态下检测到槽位被写空会用真实角色名自动写回。\n- 关闭改名 / 卸载插件时，把自己与队友历史上被写空的槽位还原一次。\n- 低分辨率 / 窗口化后悬浮图标跑到屏幕外点不到：每次绘制把位置夹回可视区域，并保证点击区域不小于 40px。"
     }
 ]
