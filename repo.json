@@ -3,7 +3,7 @@
         "Author": "W3B",
         "Name": "歪比巴卜工具箱",
         "InternalName": "W3bToolbox",
-        "AssemblyVersion": "3.0.0",
+        "AssemblyVersion": "3.0.1",
         "TestingAssemblyVersion": null,
         "Description": "歪比巴卜工具箱（W3B）。为 FFXIV 卫月提供一套手机 / 平板风格的可视化面板，包含：\n- 界面：手机与桌面两种布局，底部图标导航、卡片式开关、可滚动页面。\n- 网页浏览：内置 WebView2 浏览器，可在游戏内打开网页、保存常用站点。\n- 传送：传送到鼠标位置、当前目标或指定坐标，可拦截默认传送行为。\n- 小工具与宏：桌面悬浮图标、自定义宏、快捷动作、状态自检。\n- 本地改名：自绘头顶名牌，支持渐变、描边、发光、动画、字体与职业图标；队伍成员自动识别、可逐个改名或统一改名，称号与部队简称可单独开关；亲信战友 / 剧情 NPC 保留游戏原生铭牌。聊天栏改名不包含。\n- 渲染：后台停止渲染、FSR 缩放、帧数上限（按目标帧率精确限帧，带当前帧率与快捷数值）。\n- 寻路版本切换：在 vnavmesh 国际服版 / 中国服版之间一键切换，两版配置与网格缓存分别保存；自动切换会避开战斗、避开需要国际服版的插件。\n- 插件合集：列出卫月里建好的插件合集，直接在面板内开关。\n- 插件快捷开关：集中启用 / 停用常用插件，并显示各自图标。\n- 修理：换区域后按耐久阈值全自动修理——自己发包打开修理工窗口、点「全部修理」、自动确认，修完自动关窗；也可改成用暗物质自己修理。\n- 文本指令：/wbb 与 /vnav 系列命令，详见插件内「文本指令」页。\n仅客户端行为，不修改游戏文件；部分功能涉及游戏内行为，请自行评估风险。",
         "ApplicableVersion": "any",
@@ -19,8 +19,8 @@
         "IsTestingExclusive": false,
         "DalamudApiLevel": 15,
         "TestingDalamudApiLevel": null,
-        "DownloadLinkInstall": "https://github.com/WBBB3/W3bToolbox/releases/download/v3.0/W3bToolbox.zip",
-        "DownloadLinkUpdate": "https://github.com/WBBB3/W3bToolbox/releases/download/v3.0/W3bToolbox.zip",
+        "DownloadLinkInstall": "https://github.com/WBBB3/W3bToolbox/releases/download/v3.0.1/W3bToolbox.zip",
+        "DownloadLinkUpdate": "https://github.com/WBBB3/W3bToolbox/releases/download/v3.0.1/W3bToolbox.zip",
         "DownloadLinkTesting": null,
         "LoadRequiredState": 0,
         "LoadSync": false,
@@ -28,7 +28,7 @@
         "LoadPriority": 0,
         "IconUrl": "https://raw.githubusercontent.com/WBBB3/W3bToolbox/main/icon.png",
         "ImageUrls": [],
-        "LastUpdate": 1796323504,
-        "Changelog": "3.0.0\n\n新增\n- 液态玻璃界面：窗口改为四层叠加（真毛玻璃 → 色彩渐变 → 雾白 → 控件），窗口、卡片、按钮统一 22px 圆角与柔和高斯阴影，标题栏与面板带顶部受光线。\n- 四种背景渐变：液态玻璃 / 光场 / 柔光通透 / 液态折射。全部按设计稿的 CSS 公式逐行还原（含 `farthest-corner` 半径换算、斜向渐变角度、伪元素层盒放大）。\n- 真毛玻璃（D3D11 自研管线）：每帧抓取游戏后备缓冲，跑 Dual-Kawase 降采样 3 次 + 升采样 2 次共 5 个 pass，产出 1/2 分辨率模糊图作为背景底，不受卫月全局模糊强度限制。设置页可开关，关闭后退化为纯渐变（零 D3D 开销）。\n- 八种背景粒子特效：关闭 / 雪花 / 矩阵 / 气泡 / 星空 / 极光 / 流星 / 萤火。新增极光、流星、萤火三种；粒子带拖尾、次级呼吸相位与径向柔光晕。\n- 背景不透明度、渐变亮度、粒子辉光滑杆。\n\n调整\n- GPU 着色渐变改为内置常开：不再提供开关，避免用户关掉后画面变粗糙；旧配置里的关闭状态会在加载时自动纠正为开启。\n- 背景色彩层按明度分层：浅色预设（液态玻璃 / 柔光通透）色彩占比 85%，减少游戏画面染色；深色预设保持 72% 保留更多材质感。\n- 设置页预设按钮宽度改为按文字实测，修掉「柔光通透」「液态折射」贴在一起的问题。\n\n修复\n- 窗口四角露出直角：ImGui 不支持圆角裁剪，铺满窗口的自绘层会盖住圆角外壳。渐变层改在 HLSL 里用圆角矩形 SDF 遮罩 + `discard`，模糊层改用 `AddImageRounded`，纯色遮罩改用 `AddRectFilled(..., radius)`。四角现在全部是圆弧并带 1px 过渡。\n- 浅色预设背景发灰：色彩层与模糊层叠加比例失衡，被灰褐色游戏画面污染成中性灰。按预设调整占比后色相恢复。\n- 编译警告从 22 条清零（清理未使用字段、消除可能空引用、移除不可达分支）。"
+        "LastUpdate": 1796327779,
+        "Changelog": "3.0.1\n\n修复\n- 页面滚轮滚不动（滚动偏移被 BeginChild 重置、内容高度量偏小、滚轮判定不含子窗口，三处一起修）\n- 标题栏左上角点一下就会触发布局动画，现在左上角恢复成纯拖动区\n- 工具提示文字被推到右侧、左侧一大块空白（继承了主窗口给侧栏预留的内边距）\n\n调整\n- AE 卡三块内容压紧，高度从 430px 降到 315px\n- 手机布局下线（已废弃），界面只保留平板布局；老配置会自动切回\n- 工具提示不再显示源码文件路径"
     }
 ]
