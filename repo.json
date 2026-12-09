@@ -3,7 +3,7 @@
         "Author": "W3B",
         "Name": "歪比巴卜工具箱",
         "InternalName": "W3bToolbox",
-        "AssemblyVersion": "3.5.0",
+        "AssemblyVersion": "3.5.2",
         "TestingAssemblyVersion": null,
         "Description": "歪比巴卜工具箱（W3B）。为 FFXIV 卫月提供一套手机 / 平板风格的可视化面板，包含：\n- 界面：手机与桌面两种布局，底部图标导航、卡片式开关、可滚动页面。\n- 网页浏览：内置 WebView2 浏览器，可在游戏内打开网页、保存常用站点。\n- 传送：传送到鼠标位置、当前目标或指定坐标，可拦截默认传送行为。\n- 小工具与宏：桌面悬浮图标、自定义宏、快捷动作、状态自检。\n- 本地改名：自绘头顶名牌，支持渐变、描边、发光、动画、字体与职业图标；队伍成员自动识别、可逐个改名或统一改名，称号与部队简称可单独开关；亲信战友 / 剧情 NPC 保留游戏原生铭牌。聊天栏改名不包含。\n- 渲染：后台停止渲染、FSR 缩放、帧数上限（按目标帧率精确限帧，带当前帧率与快捷数值）。\n- 寻路版本切换：在 vnavmesh 国际服版 / 中国服版之间一键切换，两版配置与网格缓存分别保存；自动切换会避开战斗、避开需要国际服版的插件。\n- 插件合集：列出卫月里建好的插件合集，直接在面板内开关。\n- 插件快捷开关：集中启用 / 停用常用插件，并显示各自图标。\n- 修理：换区域后按耐久阈值全自动修理——自己发包打开修理工窗口、点「全部修理」、自动确认，修完自动关窗；也可改成用暗物质自己修理。\n- 文本指令：/wbb 与 /vnav 系列命令，详见插件内「文本指令」页。\n仅客户端行为，不修改游戏文件；部分功能涉及游戏内行为，请自行评估风险。",
         "ApplicableVersion": "any",
@@ -19,8 +19,8 @@
         "IsTestingExclusive": false,
         "DalamudApiLevel": 15,
         "TestingDalamudApiLevel": null,
-        "DownloadLinkInstall": "https://github.com/WBBB3/W3bToolbox/releases/download/v3.5/W3bToolbox.zip",
-        "DownloadLinkUpdate": "https://github.com/WBBB3/W3bToolbox/releases/download/v3.5/W3bToolbox.zip",
+        "DownloadLinkInstall": "https://github.com/WBBB3/W3bToolbox/releases/download/v3.5.2/W3bToolbox.zip",
+        "DownloadLinkUpdate": "https://github.com/WBBB3/W3bToolbox/releases/download/v3.5.2/W3bToolbox.zip",
         "DownloadLinkTesting": null,
         "LoadRequiredState": 0,
         "LoadSync": false,
@@ -28,7 +28,7 @@
         "LoadPriority": 0,
         "IconUrl": "https://raw.githubusercontent.com/WBBB3/W3bToolbox/main/icon.png",
         "ImageUrls": [],
-        "LastUpdate": 1796827218,
-        "Changelog": "3.5.0\n\n新增\n- PRFA 用页面：挂机前检查清单（防踢 / 自动登录 / 装备修理 / 即刻退本），一键准备\n- 防踢：空闲超过 60 秒自动补一次按键，避免挂机被踢\n- 瞬间返回 / 瞬间冲刺：跳过读条与前后摇\n- 免疫强制位移：被击退 / 拉拽 / 强制位移时把位置退回上一帧\n- 解除跳跃限制：与防掉落共用坠落判定钩子\n- 超距保持目标：目标被距离清掉后自动重新选中\n- 自动开宝箱：拾取窗口出现时自动点「全部获得」\n- 忽视技能目标阻挡：客户端判定「目标被阻挡」时仍然放行（服务端仍会校验）\n\n调整\n- 功能清单按分组展示，未实现的条目单独成组并标注原因\n- 模块开关写进配置，重载或重启后自动保存并恢复\n- 启用失败时聊天栏会明确提示\n- 验证页到期时间在重新验证后自动刷新\n\n文本指令\n- 新增 /wbb gate、/wbb slots、/wbb hooks、/wbb target、/wbb pos、/wbb test\n"
+        "LastUpdate": 1796831955,
+        "Changelog": "3.5.2\n\n新增\n- 金碟挂机浮层：砍树 / 挖矿运行时，屏幕下方显示「第几轮 · 还剩多久」\n- 验证页显示剩余时间（剩 N 年 / N 天 / N 小时）\n\n修复\n- 传送：改成写完坐标后强制重画角色（原来只改结构体，客户端会按旧位置同步，表现为被拉回去）\n- 金碟砍树：事件号被误设成挖矿的事件号时，自动纠正为砍树的事件号\n- 金碟砍树：开启即开工，并在开始前清理上一局残留，不再「卡住、补刀」\n- 金碟挖矿：改为开启即开工；进入时自动点掉「要挑战一下吗」的对话框\n- 金碟砍树与挖矿改成互斥：开一个会自动关掉另一个，避免互相抢事件\n- 窗口拖动缩放不再被强制拉回原尺寸，并记住上次大小\n\n调整\n- 未实现的功能单独成组，标题带（未实现）\n- 模块开关写进配置，重载/重启自动恢复\n"
     }
 ]
